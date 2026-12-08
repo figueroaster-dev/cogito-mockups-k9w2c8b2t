@@ -16,6 +16,7 @@ import {
   Filter,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import DetalhamentoIntegracao from './roadmap/DetalhamentoIntegracao'
 
 export type NivelAutomacao =
   | 'A — Automação tradicional'
@@ -452,6 +453,13 @@ export default function Roadmap() {
           </div>
         ))}
       </div>
+
+      {/* ========================================================= */}
+      {/* 4. DETALHAMENTO TÉCNICO-INTEGRATIVO POR MÓDULO            */}
+      {/*    (Material de alinhamento com o parceiro — requisitos   */}
+      {/*     de API propostos, a validar com a I3Tech)             */}
+      {/* ========================================================= */}
+      <DetalhamentoIntegracao />
     </div>
   )
 }
