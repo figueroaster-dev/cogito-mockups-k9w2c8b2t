@@ -129,3 +129,23 @@ npm run build
 ```
 
 Os arquivos otimizados serão gerados na pasta `dist/` e estarão prontos para deploy.
+
+## 🌐 Deploy no GitHub Pages
+
+O repositório também publica em https://figueroaster-dev.github.io/cogito-mockups-k9w2c8b2t/
+via GitHub Actions (workflow `.github/workflows/deploy-pages.yml`), executado a
+cada push em `main`.
+
+O passo `Prepare dist for GitHub Pages` (script `scripts/prepare-pages.mjs`)
+roda após o `vite build` e faz duas coisas, sem tocar no build do preview do
+Skip:
+
+1. Reescreve as referências de assets do `dist/index.html` de caminhos
+   absolutos (`/assets/...`, `/og-image.png`) para relativos (`./assets/...`),
+   para funcionar no subcaminho do Pages;
+2. Copia o `index.html` processado para `dist/404.html`, que é o fallback do
+   GitHub Pages para rotas client-side — o react-router resolve a URL
+   preservada e renderiza a rota interna (`/sales`, `/finance`, etc.).
+
+Para ativar, habilite o Pages nas configurações do repositório com source
+**GitHub Actions** (Settings → Pages → Build and deployment → Source).
