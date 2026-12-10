@@ -147,5 +147,12 @@ Skip:
    GitHub Pages para rotas client-side — o react-router resolve a URL
    preservada e renderiza a rota interna (`/sales`, `/finance`, etc.).
 
-Para ativar, habilite o Pages nas configurações do repositório com source
-**GitHub Actions** (Settings → Pages → Build and deployment → Source).
+O workflow habilita o Pages automaticamente: o step `actions/configure-pages@v5`
+roda com `enablement: true` e o job declara as permissões `pages: write` e
+`id-token: write`, então cada push em `main` publica o site sem precisar de
+ajuste manual.
+
+Plano B (caso o enablement automático falhe): habilite o Pages manualmente nas
+configurações do repositório com source **GitHub Actions** (Settings → Pages →
+Build and deployment → Source) e rode o workflow de novo (aba Actions →
+"Deploy to GitHub Pages" → Run workflow).
