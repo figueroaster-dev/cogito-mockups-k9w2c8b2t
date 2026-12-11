@@ -27,16 +27,17 @@ if (!fs.existsSync(indexPath)) {
   process.exit(1)
 }
 
-// Publica o index já reescrito como 404.html antes de qualquer alteração.
-const indexHtml = fs.readFileSync(indexPath, 'utf8')
-fs.writeFileSync(path.join(dist, '404.html'), indexHtml)
-
 // "/caminho" no início de um valor de atributo -> "./caminho" (relativo).
 // Não toca em URLs absolutas (https://...), âncoras (#) nem caminhos de dados.
 const rootRef = /(\s(?:src|href|content|poster)=")\/([^/][^"]*)(")/g
+const indexHtml = fs.readFileSync(indexPath, 'utf8')
 const rewritten = indexHtml.replace(rootRef, '$1./$2$3')
 
 fs.writeFileSync(indexPath, rewritten)
+
+// 404.html = index já reescrito (assets relativos), para que deep links como
+// /cogito-mockups-k9w2c8b2t/sales carreguem o app com a rota original preservada.
+fs.writeFileSync(path.join(dist, '404.html'), rewritten)
 
 // Remove o _redirects (regra específica de outros hosts, não usada no Pages).
 const redirectsPath = path.join(dist, '_redirects')

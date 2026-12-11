@@ -12,8 +12,17 @@ import Validacao from './pages/Validacao'
 import NotFound from './pages/NotFound'
 import Layout from './components/Layout'
 
+// Subcaminho do GitHub Pages (repositório). No preview do Skip o app roda na raiz "/".
+const PAGES_BASENAME = '/cogito-mockups-k9w2c8b2t'
+
+const basename =
+  window.location.pathname === PAGES_BASENAME ||
+  window.location.pathname.startsWith(`${PAGES_BASENAME}/`)
+    ? PAGES_BASENAME
+    : '/'
+
 const App = () => (
-  <BrowserRouter>
+  <BrowserRouter basename={basename}>
     <TooltipProvider>
       <Toaster />
       <Sonner position="top-right" richColors />
